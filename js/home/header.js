@@ -1,6 +1,8 @@
 // Header Component Logic
 
 document.addEventListener('DOMContentLoaded', function () {
+  initializeContentProtection();
+
   const placeholder = document.getElementById('main-header-placeholder');
   if (placeholder) {
     const rootPath = placeholder.getAttribute('data-root') || './';
@@ -181,6 +183,29 @@ document.addEventListener('DOMContentLoaded', function () {
     initHeaderLogic();
   }
 });
+
+/**
+ * Prevent selection and copying on visitor-facing pages while preserving
+ * expected editing behavior inside form controls. Add `data-allow-copy` to
+ * any future element whose content should intentionally remain copyable.
+ */
+function initializeContentProtection() {
+  document.body.classList.add('content-protected');
+
+  const editableSelector =
+    'input, textarea, [contenteditable="true"], [data-allow-copy]';
+
+  const isEditable = (target) =>
+    target instanceof Element && Boolean(target.closest(editableSelector));
+
+  ['copy', 'cut', 'selectstart', 'dragstart', 'contextmenu'].forEach((eventName) => {
+    document.addEventListener(eventName, (event) => {
+      if (!isEditable(event.target)) {
+        event.preventDefault();
+      }
+    });
+  });
+}
 
 function initHeaderLogic() {
   // Mobile Menu Toggle Logic
