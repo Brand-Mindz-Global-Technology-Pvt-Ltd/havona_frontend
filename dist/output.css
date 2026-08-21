@@ -6154,16 +6154,8 @@
     }
   }
 }
-.content-protected {
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-.content-protected :is(input, textarea, [contenteditable="true"], [data-allow-copy]) {
-  -webkit-touch-callout: default;
-  -webkit-user-select: text;
-  user-select: text;
-}
+
+
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;

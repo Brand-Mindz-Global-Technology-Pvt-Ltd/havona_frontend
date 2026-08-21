@@ -7,19 +7,4 @@
   --z-100: 100;
 }
 
-/*
- * Visitor-facing content protection.
- * Form fields and explicitly opted-out regions remain selectable so keyboard
- * editing, autofill, and assistive technology continue to work normally.
- */
-.content-protected {
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
 
-.content-protected :is(input, textarea, [contenteditable="true"], [data-allow-copy]) {
-  -webkit-touch-callout: default;
-  -webkit-user-select: text;
-  user-select: text;
-}
