@@ -55,7 +55,7 @@ function createLargeCard(blog) {
     const imgUrl = blog.image ? `https://backend.havonagroup.in/uploads/blogs/${blog.image}` : 'https://via.placeholder.com/420x520';
     // Using layout from the user's static HTML
     return `
-    <div class="shrink-0 w-[300px] sm:w-[350px] md:w-[420px] h-[520px] rounded-[24px] overflow-hidden relative group cursor-pointer snap-start border border-gray-100" onclick="window.location.href='blog/blogdetail.html?slug=${blog.slug}'">
+    <div class="shrink-0 w-[300px] sm:w-[350px] md:w-[420px] h-[520px] rounded-[24px] overflow-hidden relative group cursor-pointer snap-start border border-gray-100" onclick="window.location.href='/${encodeURIComponent(blog.slug)}/'">
         <img src="${imgUrl}"
             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-80"
             alt="${blog.title}">
@@ -87,7 +87,7 @@ function createStackedColumn(blog1, blog2) {
     if (blog1) {
         const img1 = blog1.image ? `https://backend.havonagroup.in/uploads/blogs/${blog1.image}` : 'https://via.placeholder.com/420x246';
         html += `
-        <div class="w-[300px] sm:w-[350px] md:w-[420px] h-[246px] rounded-[24px] overflow-hidden shadow-[0_15px_50px_-12px_rgba(0,0,0,0.15)] relative group cursor-pointer border border-gray-100" onclick="window.location.href='blog/blogdetail.html?slug=${blog1.slug}'">
+        <div class="w-[300px] sm:w-[350px] md:w-[420px] h-[246px] rounded-[24px] overflow-hidden shadow-[0_15px_50px_-12px_rgba(0,0,0,0.15)] relative group cursor-pointer border border-gray-100" onclick="window.location.href='/${encodeURIComponent(blog1.slug)}/'">
             <img src="${img1}"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 alt="${blog1.title}">
@@ -114,7 +114,7 @@ function createStackedColumn(blog1, blog2) {
     if (blog2) {
         const img2 = blog2.image ? `https://backend.havonagroup.in/uploads/blogs/${blog2.image}` : 'https://via.placeholder.com/420x246';
         html += `
-        <div class="w-[300px] sm:w-[350px] md:w-[420px] h-[246px] rounded-[24px] overflow-hidden shadow-[0_15px_50px_-12px_rgba(0,0,0,0.15)] relative group cursor-pointer border border-gray-100" onclick="window.location.href='blog/blogdetail.html?slug=${blog2.slug}'">
+        <div class="w-[300px] sm:w-[350px] md:w-[420px] h-[246px] rounded-[24px] overflow-hidden shadow-[0_15px_50px_-12px_rgba(0,0,0,0.15)] relative group cursor-pointer border border-gray-100" onclick="window.location.href='/${encodeURIComponent(blog2.slug)}/'">
             <img src="${img2}"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 alt="${blog2.title}">

@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Don't rewrite actual files or directories
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Pretty blog URL → blogdetail.html?slug=...
+RewriteRule ^([a-zA-Z0-9-]+)/?$ blogdetail.html?slug=$1 [L,QSA]

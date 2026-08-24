@@ -25,6 +25,7 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link href="../dist/output.css" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
     <!-- Consolidated Scripts -->
     <!-- Scripts moved to bottom -->
     <script>
@@ -287,11 +288,20 @@
                             class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-900/10 focus:border-gray-900 transition-all bg-gray-50 focus:bg-white"></textarea>
                     </div>
 
-                    <div class="space-y-2">
-                        <label class="block text-sm font-semibold text-gray-700">Full Content *</label>
-                        <textarea name="content" id="content" rows="10" required
-                            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-900/10 focus:border-gray-900 transition-all bg-gray-50 focus:bg-white"></textarea>
-                    </div>
+                   <div class="space-y-2">
+    <label class="block text-sm font-semibold text-gray-700">
+        Full Content *
+    </label>
+
+    <div id="content-editor" class="bg-white rounded-xl"></div>
+
+    <!-- Hidden field that will be submitted to the backend -->
+    <textarea
+        name="content"
+        id="content"
+        class="hidden"
+    ></textarea>
+</div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="space-y-2">
@@ -463,6 +473,7 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
     <script src="js/notifications.js"></script>
     <script src="js/auth-timeout.js"></script>
     <script src="js/dashboard.js"></script>
@@ -511,6 +522,32 @@
             // Ensure first tab is active by default if needed, or rely on HTML state
         });
     </script>
+
+    <script>
+    let blogEditor;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const editorElement = document.getElementById('content-editor');
+
+        if (!editorElement) return;
+
+        blogEditor = new Quill('#content-editor', {
+            theme: 'snow',
+            placeholder: 'Write your blog content here...',
+            modules: {
+                toolbar: [
+                    [{ header: [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ list: 'ordered' }, { list: 'bullet' }],
+                    [{ align: [] }],
+                    ['link'],
+                    ['clean']
+                ]
+            }
+        });
+    });
+</script>
+
 </body>
 
 </html>

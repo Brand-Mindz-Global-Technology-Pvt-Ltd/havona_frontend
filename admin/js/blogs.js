@@ -92,6 +92,10 @@ function showAddBlogForm() {
     document.querySelectorAll('.section-content').forEach(el => el.classList.add('hidden'));
     document.getElementById('blog-form-section').classList.remove('hidden');
     document.getElementById('blogForm').reset();
+    if (blogEditor) {
+    blogEditor.root.innerHTML = '';
+}
+    document.getElementById('content').value = '';
     document.getElementById('blogId').value = '';
     document.getElementById('blogActionType').value = 'add';
     document.getElementById('blogFormTitle').textContent = 'Add Blog';
@@ -121,7 +125,10 @@ function showEditBlogForm(blogId) {
                 document.getElementById('title').value = blog.title;
                 document.getElementById('slug').value = blog.slug;
                 document.getElementById('short_description').value = blog.short_description || '';
-                document.getElementById('content').value = blog.content;
+                if (blogEditor) {
+    blogEditor.root.innerHTML = blog.content || '';
+}
+                document.getElementById('content').value = blog.content || '';
                 document.getElementById('category').value = blog.category || '';
                 document.getElementById('tags').value = blog.tags || '';
                 document.getElementById('meta_title').value = blog.meta_title || '';
@@ -165,6 +172,10 @@ function handleBlogSubmit(e) {
     const originalText = submitBtn.innerHTML;
     submitBtn.disabled = true;
     submitBtn.innerHTML = 'Saving...';
+
+    if (blogEditor) {
+    document.getElementById('content').value = blogEditor.root.innerHTML;
+}
 
     const formData = new FormData(form);
 

@@ -1,9 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Get slug from URL
+    // Support both the new /post-slug/ URL and legacy ?slug= links.
     const urlParams = new URLSearchParams(window.location.search);
-    const slug = urlParams.get('slug');
+    const querySlug = urlParams.get('slug');
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const pathSlug = pathParts[pathParts.length - 1];
+    const slug = querySlug || (pathSlug !== 'blogdetail.html' ? pathSlug : null);
 
     if (slug) {
+        // Keep old bookmarks working, but show the preferred clean URL.
+        if (querySlug && window.history.replaceState) {
+            window.history.replaceState({}, '', `/${encodeURIComponent(slug)}/`);
+        }
         fetchBlogDetail(slug);
         incrementBlogView(slug);
         initLikeButton(slug);
@@ -79,7 +86,7 @@ function initLikeButton(slug) {
 
 function fetchBlogDetail(slug) {
     // API endpoint to fetch specific blog
-    const apiUrl = `https://backend.havonagroup.in/api/blogs/fetch.php?slug=${slug}`;
+    const apiUrl = `https://backend.havonagroup.in/api/blogs/fetch.php?slug=${encodeURIComponent(slug)}`;
 
     fetch(apiUrl)
         .then(response => response.json())
@@ -98,6 +105,15 @@ function fetchBlogDetail(slug) {
 }
 
 function renderBlogDetail(blog) {
+    const cleanUrl = `${window.location.origin}/${encodeURIComponent(blog.slug)}/`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+    }
+    canonical.href = cleanUrl;
+
     // Update Hero Title
     const heroTitle = document.getElementById('hero-title');
     if (heroTitle) heroTitle.innerHTML = blog.title;
@@ -181,8 +197,7 @@ function renderRelatedBlogs(blogs) {
 
         const card = document.createElement('div');
         card.className = 'flex gap-4 group cursor-pointer';
-        card.onclick = () => window.location.href = `blogdetail.html?slug=${blog.slug}`;
-
+        card.onclick = () => window.location.href = `/${encodeURIComponent(blog.slug)}/`;
         card.innerHTML = `
             <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl overflow-hidden shadow-md">
                 <img src="${imgUrl}"

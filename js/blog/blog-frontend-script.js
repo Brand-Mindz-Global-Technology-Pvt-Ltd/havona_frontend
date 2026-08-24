@@ -34,7 +34,7 @@ function renderLatestInsights(blogs) {
     const createLargeCard = (blog) => {
         const imgUrl = blog.image ? `https://backend.havonagroup.in/uploads/blogs/${blog.image}` : 'https://via.placeholder.com/450x550';
         return `
-         <div class="shrink-0 w-[300px] sm:w-[350px] md:w-[450px] h-[550px] rounded-[30px] overflow-hidden relative group cursor-pointer snap-start shadow-xl" onclick="window.location.href='blogdetail.html?slug=${blog.slug}'">
+         <div class="shrink-0 w-[300px] sm:w-[350px] md:w-[450px] h-[550px] rounded-[30px] overflow-hidden relative group cursor-pointer snap-start shadow-xl" onclick="window.location.href='/${encodeURIComponent(blog.slug)}/'">
             <img src="${imgUrl}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="${blog.title}">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
             <div class="absolute top-6 right-6">
@@ -54,7 +54,7 @@ function renderLatestInsights(blogs) {
         if (blog1) {
             const img1 = blog1.image ? `https://backend.havonagroup.in/uploads/blogs/${blog1.image}` : 'https://via.placeholder.com/450x262';
             html += `
-            <div class="w-[300px] sm:w-[350px] md:w-[450px] h-[262px] rounded-[30px] overflow-hidden relative group cursor-pointer shadow-lg" onclick="window.location.href='blogdetail.html?slug=${blog1.slug}'">
+            <div class="w-[300px] sm:w-[350px] md:w-[450px] h-[262px] rounded-[30px] overflow-hidden relative group cursor-pointer shadow-lg" onclick="window.location.href='/${encodeURIComponent(blog1.slug)}/'">
                 <img src="${img1}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="${blog1.title}">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"></div>
                 <div class="absolute top-6 right-6">
@@ -69,7 +69,7 @@ function renderLatestInsights(blogs) {
         if (blog2) {
             const img2 = blog2.image ? `https://backend.havonagroup.in/uploads/blogs/${blog2.image}` : 'https://via.placeholder.com/450x262';
             html += `
-            <div class="w-[300px] sm:w-[350px] md:w-[450px] h-[262px] rounded-[30px] overflow-hidden relative group cursor-pointer shadow-lg" onclick="window.location.href='blogdetail.html?slug=${blog2.slug}'">
+            <div class="w-[300px] sm:w-[350px] md:w-[450px] h-[262px] rounded-[30px] overflow-hidden relative group cursor-pointer shadow-lg" onclick="window.location.href='/${encodeURIComponent(blog2.slug)}/'">
                 <img src="${img2}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="${blog2.title}">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"></div>
                 <div class="absolute top-6 right-6">
@@ -121,7 +121,7 @@ function renderFrontendBlogs(blogs) {
         // Using the "Card 3 (Large)" style as general style for Studio Notes
         const blogCard = document.createElement('div');
         blogCard.className = 'shrink-0 w-[300px] sm:w-[350px] md:w-[450px] h-[550px] rounded-[30px] overflow-hidden relative group cursor-pointer snap-start shadow-xl';
-        blogCard.onclick = () => window.location.href = `blogdetail.html?slug=${blog.slug}`;
+        blogCard.onclick = () => window.location.href = `/${encodeURIComponent(blog.slug)}/`;
 
         blogCard.innerHTML = `
             <img src="${imgUrl}"

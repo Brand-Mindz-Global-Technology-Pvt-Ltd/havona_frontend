@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Leave real files and directories untouched.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Root-level blog URLs: /post-slug/ -> blog detail page.
+RewriteRule ^([a-zA-Z0-9-]+)/?$ blog/blogdetail.html?slug=$1 [L,QSA]
