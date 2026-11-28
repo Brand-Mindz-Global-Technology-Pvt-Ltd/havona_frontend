@@ -1,11 +1,11 @@
 // Footer Component Logic
 
-document.addEventListener('DOMContentLoaded', function () {
-    const placeholder = document.getElementById('main-footer-placeholder');
-    if (placeholder) {
-        const rootPath = placeholder.getAttribute('data-root') || './';
+document.addEventListener("DOMContentLoaded", function () {
+  const placeholder = document.getElementById("main-footer-placeholder");
+  if (placeholder) {
+    const rootPath = placeholder.getAttribute("data-root") || "./";
 
-        const footerHTML = `
+    const footerHTML = `
     <footer class="bg-[#4D606C] text-white px-4 sm:px-8 lg:px-16 pt-28 pb-8">
         <div class="max-w-[1400px] mx-auto">
 
@@ -38,9 +38,10 @@ document.addEventListener('DOMContentLoaded', function () {
                             class="hover:text-white transition">
                             <img src="${rootPath}assets/Header-Footer/Linkedin.svg" alt="Linkedin" class="w-4 h-4">
                         </a>
-                        <!-- <a href="#" class="hover:text-white transition">
-              <img src="${rootPath}assets/Header-Footer/Youtube.svg" alt="Youtube" class="w-4 h-4">
-            </a> -->
+                        <a href="https://www.youtube.com/@HavonaGroup" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-white transition">
+                            <img src="${rootPath}assets/Header-Footer/Youtube.svg" alt="YouTube" class="w-4 h-4">
+                        </a>
                     </div>
                 </div>
 
@@ -89,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         </li>
                         <li class="flex items-center gap-3">
                             <img src="${rootPath}assets/Header-Footer/Phone-symbol.svg" alt="Phone" class="w-4 h-4">
-                            <a href="tel:+918110000878" class="hover:text-white transition">+91 81100 00878</a>
+                            <a href="tel:+918110000878" class="hover:text-white transition">+91 8428276993</a>
                         </li>
                         <li class="flex items-center gap-3">
                             <img src="${rootPath}assets/Header-Footer/Mail.svg" alt="Email" class="w-4 h-4">
@@ -128,41 +129,51 @@ document.addEventListener('DOMContentLoaded', function () {
 
     </footer>`;
 
-        placeholder.outerHTML = footerHTML;
+    placeholder.outerHTML = footerHTML;
 
-        // Footer Services Dropdown
-        const servicesToggle = document.getElementById('footer-services-toggle');
-        const servicesMenu = document.getElementById('footer-services-menu');
-        if (servicesToggle && servicesMenu) {
-            servicesToggle.addEventListener('click', () => {
-                const isOpen = servicesToggle.getAttribute('aria-expanded') === 'true';
-                servicesToggle.setAttribute('aria-expanded', String(!isOpen));
-                servicesMenu.setAttribute('aria-hidden', String(isOpen));
-                servicesMenu.classList.toggle('max-h-0', isOpen);
-                servicesMenu.classList.toggle('opacity-0', isOpen);
-                servicesMenu.classList.toggle('max-h-40', !isOpen);
-                servicesMenu.classList.toggle('opacity-100', !isOpen);
-                servicesToggle.querySelector('svg')?.classList.toggle('rotate-180', !isOpen);
-            });
-        }
-
-        // Scroll to Top Logic
-        const scrollBtn = document.getElementById('scrollToTopBtn');
-        if (scrollBtn) {
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 400) {
-                    scrollBtn.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-                } else {
-                    scrollBtn.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
-                }
-            });
-
-            scrollBtn.addEventListener('click', () => {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
-        }
+    // Footer Services Dropdown
+    const servicesToggle = document.getElementById("footer-services-toggle");
+    const servicesMenu = document.getElementById("footer-services-menu");
+    if (servicesToggle && servicesMenu) {
+      servicesToggle.addEventListener("click", () => {
+        const isOpen = servicesToggle.getAttribute("aria-expanded") === "true";
+        servicesToggle.setAttribute("aria-expanded", String(!isOpen));
+        servicesMenu.setAttribute("aria-hidden", String(isOpen));
+        servicesMenu.classList.toggle("max-h-0", isOpen);
+        servicesMenu.classList.toggle("opacity-0", isOpen);
+        servicesMenu.classList.toggle("max-h-40", !isOpen);
+        servicesMenu.classList.toggle("opacity-100", !isOpen);
+        servicesToggle
+          .querySelector("svg")
+          ?.classList.toggle("rotate-180", !isOpen);
+      });
     }
+
+    // Scroll to Top Logic
+    const scrollBtn = document.getElementById("scrollToTopBtn");
+    if (scrollBtn) {
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 400) {
+          scrollBtn.classList.remove(
+            "translate-y-20",
+            "opacity-0",
+            "pointer-events-none",
+          );
+        } else {
+          scrollBtn.classList.add(
+            "translate-y-20",
+            "opacity-0",
+            "pointer-events-none",
+          );
+        }
+      });
+
+      scrollBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    }
+  }
 });

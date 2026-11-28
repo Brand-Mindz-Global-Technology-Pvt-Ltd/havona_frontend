@@ -106,6 +106,7 @@ function fetchBlogDetail(slug) {
 
 function renderBlogDetail(blog) {
     const cleanUrl = `${window.location.origin}/${encodeURIComponent(blog.slug)}/`;
+    addBreadcrumbSchema(blog.title, cleanUrl);
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
         canonical = document.createElement('link');
@@ -164,6 +165,43 @@ function renderBlogDetail(blog) {
 
     // Update Page Title
     document.title = `${blog.title} - Havona`;
+}
+
+function addBreadcrumbSchema(title, url) {
+    const existing = document.getElementById('blog-breadcrumb-schema');
+    if (existing) existing.remove();
+
+    const breadcrumb = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+            {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://havonagroup.in/'
+            },
+            {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Blog',
+                item: 'https://havonagroup.in/blog/blog.html'
+            },
+            {
+                '@type': 'ListItem',
+                position: 3,
+                name: title,
+                item: url
+            }
+        ]
+    };
+
+    const script = document.createElement('script');
+    script.id = 'blog-breadcrumb-schema';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(breadcrumb);
+    document.head.appendChild(script);
 }
 
 function fetchRelatedBlogs(category, currentId) {

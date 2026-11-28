@@ -160,6 +160,33 @@ document.addEventListener('DOMContentLoaded', function () {
         //     // title_role: "Managing Director, Bangalore",
         //     image: "./assets/home/Sanjay-Rao.jpg"
         // }
+        {
+            "title": "Thoughtful Planning and Quality Construction",
+            "content": "I had a very good experience with Havona Group for my house renovation and new construction project in Ilanji. My house is 15 feet wide and 50 feet long, and the team made excellent use of the available space with proper planning and execution.\n\nTheir team was professional, supportive, and attentive to our requirements throughout the project. The workmanship, quality of construction, and attention to detail were impressive. They guided us at every stage and helped us achieve a functional and well-designed home.\n\nI highly recommend Havona Group to anyone looking for reliable house renovation and new construction services in Ilanji and Tenkasi.\n\nThank you, Havona Group, for your excellent service!",
+            "name": "Suresh Akash",
+            "profile": "",
+            "image": "./assets/home/avatars/suresh-akash.svg?v=2",
+            "title_role": "",
+            "isAvatar": true
+        },
+        {
+            "title": "Professional, Transparent, and Reliable",
+            "content": "I had a very good experience with HAVONA GROUP. They are one of the reliable construction companies in Tenkasi, providing residential construction & architectural planning and turnkey construction services.\n\nTheir team is professional, responsive and explains every stage of the work clearly. The quality of construction, site supervision, material selection and attention to detail were impressive. They also maintain transparent communication regarding cost, specifications and project progress.\n\nI would highly recommend HAVONA GROUP to anyone looking for a trusted civil contractor, house construction company in Tenkasi and across Tamil Nadu.",
+            "name": "Akshay Raja",
+            "profile": "https://www.google.com/maps/contrib/101082903820213579446/reviews?hl=en-GB",
+            "image": "./assets/home/avatars/akshay-raja.svg?v=2",
+            "title_role": "",
+            "isAvatar": true
+        },
+        {
+            "title": "A Happy Home Construction Experience",
+            "content": "Best Construction builders in Tenkasi . My Relative was more happy with the Residence Construction Service by Havona.\nAll Things are Best .\n\nContinue your Best Services.",
+            "name": "Damodar Fes",
+            "profile": "https://www.google.com/maps/contrib/110987901214846260414/reviews?hl=en-GB",
+            "image": "./assets/home/avatars/damodar-fes.svg?v=2",
+            "title_role": "",
+            "isAvatar": true
+        },
     ];
 
     let currentIndex = 1; // Start with middle item (index 1)
@@ -178,8 +205,18 @@ document.addEventListener('DOMContentLoaded', function () {
             const testimonial = testimonials[newIndex];
             contentContainer.querySelector('h3').textContent = testimonial.title;
             contentContainer.querySelector('p').textContent = testimonial.content;
-            contentContainer.querySelector('h4').textContent = testimonial.name;
-            contentContainer.querySelector('h4 + p').textContent = testimonial.title_role;
+            contentContainer.querySelector('p').style.whiteSpace = testimonial.isAvatar ? 'pre-line' : '';
+            const reviewerName = contentContainer.querySelector('h4');
+            reviewerName.textContent = testimonial.name;
+            if (testimonial.profile) {
+                const link = document.createElement('a');
+                link.href = testimonial.profile;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = testimonial.name;
+                reviewerName.replaceChildren(link);
+            }
+            contentContainer.querySelector('h4 + p').textContent = testimonial.title_role || '';
 
             // Fade in content
             setTimeout(() => {
@@ -201,6 +238,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 'blur-sm',
                 'blur-md'
             );
+            const reviewer = testimonials[(newIndex + index - 1 + testimonials.length) % testimonials.length];
+            card.querySelector('img').alt = reviewer.isAvatar ? `Illustrated human avatar for ${reviewer.name}` : reviewer.name;
+
             // remove possible blur filter directly on image for safety
             card.querySelector('img').style.filter = "";
 
@@ -209,7 +249,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const prevIndex = (newIndex - 1 + testimonials.length) % testimonials.length;
                 card.querySelector('img').src = testimonials[prevIndex].image;
                 card.classList.add('h-[100px]', 'md:h-[120px]');
-                card.querySelector('img').style.filter = "blur(5px)";
+                card.querySelector('img').style.filter = reviewer.isAvatar ? "" : "blur(5px)";
             } else if (index === 1) {
                 // Middle card (current testimonial) - ACTIVE
                 card.querySelector('img').src = testimonials[newIndex].image;
@@ -220,7 +260,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const nextIndex = (newIndex + 1) % testimonials.length;
                 card.querySelector('img').src = testimonials[nextIndex].image;
                 card.classList.add('h-[100px]', 'md:h-[120px]');
-                card.querySelector('img').style.filter = "blur(5px)";
+                card.querySelector('img').style.filter = reviewer.isAvatar ? "" : "blur(5px)";
             }
         });
 
