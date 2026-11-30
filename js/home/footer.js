@@ -86,11 +86,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     <ul class="space-y-4 text-md text-white/70">
                         <li class="flex items-start gap-3">
                             <img src="${rootPath}assets/Header-Footer/Location.svg" alt="Location" class="w-4 h-4 mt-0.5">
-                            <span>97/27, 3 Annanagar, 11th Street, Kuthukalvalasai, Tamil Nadu - 627803</span>
+                            <span>97/27, N3 Annanagar, 11th Street, Kuthukalvalasai, Tamil Nadu - 627803</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <img src="${rootPath}assets/Header-Footer/Phone-symbol.svg" alt="Phone" class="w-4 h-4">
-                            <a href="tel:+918110000878" class="hover:text-white transition">+91 8428276993</a>
+                            <a href="tel:+918110000878" class="hover:text-white transition">+91 81100 00878</a>
                         </li>
                         <li class="flex items-center gap-3">
                             <img src="${rootPath}assets/Header-Footer/Mail.svg" alt="Email" class="w-4 h-4">
