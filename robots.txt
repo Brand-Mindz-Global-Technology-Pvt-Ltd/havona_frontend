@@ -1,4 +1,32 @@
+# Havona Group - SEO, AEO and GEO
+# Website: https://havonagroup.in/
 
+# All Search Engines and AI Crawlers
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /login
+
+# Google Search and AI Overviews
+# Microsoft Bing and Copilot
+# ChatGPT Search and User Access
+# Perplexity AI Search
+# Claude AI Search
+# Gemini AI and AI Training
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /login
+
+# XML Sitemap
 Sitemap: https://havonagroup.in/sitemap.xml
